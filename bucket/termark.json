@@ -1,0 +1,42 @@
+{
+    "version": "1.11.0",
+    "description": "Cross-platform SSH and SFTP client with organized assets, port forwarding, encrypted sync, and an AI assistant.",
+    "homepage": "https://www.termark.app",
+    "license": "Freeware",
+    "architecture": {
+        "64bit": {
+            "url": "https://dl.termark.app/desktop/Termark-1.11.0-portable-x64.zip",
+            "hash": "7352fb6cfd12e522829e048209a6432208c916641826277e61e5695c398592bb",
+            "extract_dir": "Termark-1.11.0-portable-x64"
+        },
+        "arm64": {
+            "url": "https://dl.termark.app/desktop/Termark-1.11.0-portable-arm64.zip",
+            "hash": "1600b5d9bc7993851c789c20595d8fa79f8a64009949c1c3aeec18b54288fac2",
+            "extract_dir": "Termark-1.11.0-portable-arm64"
+        }
+    },
+    "bin": "Termark.exe",
+    "shortcuts": [
+        [
+            "Termark.exe",
+            "Termark"
+        ]
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/termark-app/termark/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://dl.termark.app/desktop/Termark-$version-portable-x64.zip",
+                "extract_dir": "Termark-$version-portable-x64"
+            },
+            "arm64": {
+                "url": "https://dl.termark.app/desktop/Termark-$version-portable-arm64.zip",
+                "extract_dir": "Termark-$version-portable-arm64"
+            }
+        }
+    }
+}
